@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulador ROE: práctica con datos ficticios</title>
+<style>
+:root{--navy:#0B2545;--gold:#C9A227;--bg:#F3F1EA;--card:#fff;--ink:#14213D;--mut:#5A6479;--line:#D5D9E2;--pri:#0B2545;--priInk:#fff;--or:#F28C28;--orBg:#FFF3E3;--ok:#1B7F4B;--bad:#B3261E;--badBg:#FDECEA;--okBg:#E7F5EC}
+:root[data-theme=dark]{--bg:#0A1426;--card:#12213D;--ink:#EEF2F8;--mut:#A7B1C6;--line:#2A3B5E;--pri:#C9A227;--priInk:#0B2545;--orBg:#3A2A12;--ok:#5FD18F;--bad:#FF8A80;--badBg:#3B1B1A;--okBg:#12301F}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;margin:0}
+.banner{background:var(--gold);color:#0B2545;text-align:center;font-weight:700;padding:8px 12px;font-size:16px}
+header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:24px;color:#fff}header small{color:#E8D58A;display:block;font-size:15px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:8px}
+.bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:10%;background:var(--gold);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:16px 0;overflow:hidden;position:relative}
+.ct{background:var(--navy);color:#fff;padding:10px 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px}
+.ct b{color:#E8D58A}
+.cb{padding:20px}
+.cb h2{font-size:26px;margin-bottom:10px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=password],input[type=email],select{width:100%;min-height:52px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px}
+input[readonly]{background:var(--bg)}
+.or input,.or select{border-color:var(--or);background:var(--orBg)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px;border:2px solid var(--line);border-radius:10px;margin:10px 0;cursor:pointer;font-weight:500}
+.chk input{width:28px;height:28px;flex:none;accent-color:var(--navy)}
+.req{border-color:var(--gold)}
+.btn{min-height:56px;padding:12px 24px;font:inherit;font-weight:700;border-radius:12px;border:2px solid var(--pri);cursor:pointer;background:var(--pri);color:var(--priInk)}
+.btn.g{background:var(--gold);border-color:var(--gold);color:#0B2545}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.opt{display:block;text-align:left;width:100%;padding:16px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;min-height:96px}
+.opt.sel{border-color:var(--ok);background:var(--okBg)}
+.opt small{display:block;color:var(--mut)}
+.msg{margin:12px 0 0;font-weight:600;color:var(--ok)}
+.warn{background:var(--badBg);color:var(--bad);border-left:6px solid var(--bad);padding:12px 14px;border-radius:8px;margin-top:14px;font-weight:600}
+.warn:empty{display:none}
+.say{background:var(--card);border:2px dashed var(--gold);border-radius:12px;padding:12px 16px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.say p{margin:0}.say b{font-family:Georgia,serif}
+.say button{min-height:44px;padding:6px 14px}
+.nav{display:flex;gap:12px;justify-content:space-between;margin:16px 0 4px}
+.nav .btn{flex:1;max-width:260px}
+.need{color:var(--mut);font-size:16px;min-height:24px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:17px}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{color:var(--mut);width:46%}
+.box{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--bg);font-size:16px}
+.mail{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.cert{border:3px double var(--gold);padding:20px;border-radius:10px;position:relative;overflow:hidden}
+.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:rotate(-24deg);font:700 34px Georgia,serif;color:var(--bad);opacity:.22;text-align:center;pointer-events:none}
+.pill{display:inline-block;background:var(--okBg);color:var(--ok);font-weight:700;padding:4px 12px;border-radius:20px}
+ul.rules{list-style:none;padding:0;margin:8px 0}ul.rules li{padding:2px 0}ul.rules .y{color:var(--ok)}ul.rules .n{color:var(--bad)}
+.end{background:var(--okBg);border-radius:10px;padding:14px 16px;margin-top:16px}
+footer{text-align:center;color:var(--mut);font-size:15px;padding:12px 16px 24px}
+@media(max-width:560px){body{font-size:17px}.cb{padding:14px}.cb h2{font-size:22px}.wm{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="banner">Práctica educativa: este simulador no es el sistema oficial</div>
+<header>
+  <div><h1>Simulador del trámite ROE</h1><small>Oficina Virtual de Trámites, empresa sin dependientes</small></div>
+  <button class="btn g" id="theme" style="min-height:48px;padding:8px 16px" aria-label="Cambiar entre modo claro y oscuro">Modo oscuro</button>
+</header>
+<div class="wrap">
+  <div class="top"><span id="cnt">Pantalla 1 de 10</span><span id="ttl"></span></div>
+  <div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="10"><i id="pb"></i></div>
+  <div class="card"><div class="ct"><span>Oficina Virtual de Trámites (simulada)</span><b id="tag"></b></div><div class="cb" id="scr"></div></div>
+  <div class="say" id="sayBox"><p><b>Qué decir:</b> <span id="say"></span></p><button class="btn o" id="sayBtn">Ocultar</button></div>
+  <div class="nav"><button class="btn o" id="prev">Anterior</button><button class="btn" id="next">Siguiente</button></div>
+  <div class="need" id="need" aria-live="polite"></div>
+</div>
+<footer>Basado en el Manual de Usuario OVT, RM 536/23. Datos ficticios para la Expo Empresa.</footer>
+<script>
+const $=s=>$d.querySelector(s),$d=document;
+const on=(s,f,e='click')=>{const x=$(s);if(x)x.addEventListener(e,f)};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const F0={nc:"Abeja Andina",fi:"02/03/2026",pat:"3324324",rep:"Ana Quispe Mamani",tel:"70000000",mail:"administracion@abejaandina.example"};
+let i=0,st={};const ok=Array(10).fill(false);
+const getF=()=>({...F0,...(st.f||{})});
+const set=v=>{ok[i]=v;nav()};
+const warn=t=>{$('#av').textContent=t||''};
+const AV='<div class="warn" id="av" role="alert"></div>';
+const S=[
+{t:"Inicio de sesión",tag:"",say:"Entramos a la OVT con los datos del NIT, igual que en Impuestos Nacionales.",need:"Presione «Iniciar sesión».",
+h:()=>`<h2>Ingrese a la Oficina Virtual</h2><label>NIT</label><input type="text" value="1023456028" readonly><label>Usuario</label><input type="text" value="ana.quispe" readonly><label>Contraseña</label><input type="password" value="Practica2026!" readonly><p><button class="btn g" id="go">Iniciar sesión</button></p><p class="msg" id="m"></p>`,
+b(){const d=()=>$('#m').textContent='Sesión iniciada (práctica).';ok[0]&&d();on('#go',()=>{d();set(true)})}},
+{t:"Información importante",tag:"",say:"Antes de seguir, el sistema obliga a leer las reglas del servicio.",need:"Marque «He leído y comprendido la información anterior».",
+h:()=>`<h2>Información importante del servicio</h2><div class="box"><p>Resumen de práctica. El Decreto Supremo N° 3433 establece la inscripción gratuita en el Registro Obligatorio de Empleadores (ROE) para las empresas y establecimientos laborales comprendidos en la norma.</p><p>La Resolución Ministerial N° 105/18 fija plazos de inscripción según las características de cada empresa o institución, y la falta de inscripción puede generar multas.</p><p>El contenido real cambia según los procesos del sistema y la normativa vigente.</p></div><label class="chk req"><input type="checkbox" id="c1" ${ok[1]?'checked':''}><span>He leído y comprendido la información anterior.</span></label>`,
+b(){on('#c1',e=>set(e.target.checked),'change')}},
+{t:"Registro de correo electrónico",tag:"Paso 1 de 5",say:"El correo registrado recibe las notificaciones oficiales del Ministerio.",need:"Presione «Enviar correo de activación».",
+h:()=>`<h2>Registre el correo del administrador</h2><label>Correo electrónico</label><input type="email" value="contacto@abejaandina.example" readonly><p>Use un correo válido que revise con frecuencia: recibirá las notificaciones oficiales.</p><p><button class="btn g" id="go">Enviar correo de activación</button></p><p class="msg" id="m"></p>`,
+b(){const d=()=>$('#m').textContent='Solicitud enviada a contacto@abejaandina.example';ok[2]&&d();on('#go',()=>{d();set(true)})}},
+{t:"Activación de cuenta",tag:"Paso 1 de 5",say:"Abrimos el correo y activamos la cuenta. Si no llega, se revisa la carpeta Spam.",need:"Presione «ACTIVAR CUENTA» en el correo.",
+h:()=>`<h2>Revise su bandeja de entrada</h2><div class="mail"><p><b>De:</b> Ministerio de Trabajo (simulado)<br><b>Para:</b> contacto@abejaandina.example<br><b>Asunto:</b> Activación de cuenta</p><p>Para activar su cuenta presione el botón.</p><button class="btn g" id="go">ACTIVAR CUENTA</button></div><p class="msg" id="m"></p>`,
+b(){const d=()=>$('#m').textContent='Cuenta activada. Puede continuar con la inscripción.';ok[3]&&d();on('#go',()=>{d();set(true)})}},
+{t:"Tipo de cuenta",tag:"Paso 2 de 5",say:"La clasificación es clave: Abeja Andina es una empresa con NIT y matrícula de comercio.",need:"Elija el tipo de cuenta que corresponde a la empresa.",
+h:()=>`<h2>Seleccione su tipo de cuenta</h2><p>Abeja Andina S.R.L. tiene NIT y matrícula de comercio.</p><div class="opts"><button class="opt ${st.tp=='e'?'sel':''}" data-k="e"><b>Empresas</b><small>Poseen NIT y matrícula de comercio</small></button><button class="opt ${st.tp=='o'?'sel':''}" data-k="o"><b>Otros rubros</b><small>ONG, cooperativas, entidades públicas, personas naturales y otras</small></button></div>${AV}`,
+b(){$d.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;$d.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));if(k=='e'){st.tp='e';warn('');set(true)}else{st.tp='o';set(false);warn('No corresponde: «Otros rubros» es para quienes no tienen matrícula de comercio. Abeja Andina es una S.R.L. con NIT y matrícula en SEPREC, así que debe elegir «Empresas».')}}))}},
+{t:"Cuenta(s) ROE",tag:"Paso 3 de 5",say:"Agregamos la matrícula de comercio; el sistema trae los datos del Registro de Comercio.",need:"Presione «Agregar matrícula» y elija la empresa.",
+h:()=>`<h2>Agregue su matrícula de comercio</h2><p>Las empresas deben tener inscripción previa en el Registro de Comercio (SEPREC). Sin ese paso no se completa la inscripción.</p><p><button class="btn g" id="add" ${st.add?'disabled':''}>AGREGAR MATRÍCULA</button></p><div id="lst">${st.add?lst():''}</div><p class="msg" id="m">${ok[5]?'Matrícula vinculada.':''}</p>`,
+b(){const bind=()=>on('#pick',()=>{$('#pick').classList.add('sel');set(true);$('#m').textContent='Matrícula vinculada.'});bind();on('#add',()=>{st.add=1;$('#add').disabled=true;$('#lst').innerHTML=lst();bind()})}},
+{t:"Formulario de inscripción",tag:"Paso 3 de 5",say:"Completamos los campos naranja y declaramos que no hay trabajadores: no habrá planilla hasta la primera contratación.",need:"Complete los campos naranja y marque «No cuenta con trabajadores».",
+h(){const f=getF();return`<h2>Información a registrar en el MTEPS</h2><p>Razón social (de SEPREC): <b>Abeja Andina S.R.L.</b> · Matrícula 00123456</p><div class="or"><label>Nombre comercial *</label><input type="text" id="nc" value="${esc(f.nc)}"><label>Fecha de inscripción en Impuestos Nacionales *</label><input type="text" id="fi" value="${esc(f.fi)}"><label>N.º patronal de Caja de Salud *</label><input type="text" id="pat" value="${esc(f.pat)}"><label>Representante legal *</label><select id="rep"><option>Ana Quispe Mamani</option></select><label>Teléfono adicional *</label><input type="text" id="tel" value="${esc(f.tel)}"><label>Correo adicional *</label><input type="email" id="mail" value="${esc(f.mail)}"></div><label class="chk req"><input type="checkbox" id="nt" ${f.nt?'checked':''}><span>No cuenta con trabajadores. No tendrá obligación de declarar planillas hasta su primera contratación.</span></label><label class="chk"><input type="checkbox" id="sd" ${f.sd?'checked':''}><span>Cuenta con sindicato</span></label><label class="chk"><input type="checkbox" id="cm" ${f.cm?'checked':''}><span>Cuenta con comité mixto</span></label>`},
+b(){const ids=['nc','fi','pat','tel','mail'];const chk=()=>{const f={};ids.forEach(k=>f[k]=$('#'+k).value.trim());f.rep=$('#rep').value;['nt','sd','cm'].forEach(k=>f[k]=$('#'+k).checked);st.f=f;set(ids.every(k=>f[k])&&f.nt)};$d.querySelectorAll('#scr input,#scr select').forEach(e=>{e.addEventListener('input',chk);e.addEventListener('change',chk)});chk()}},
+{t:"Declaración jurada",tag:"Paso 4 de 5",say:"Revisamos el resumen. Como no hay trabajadores, no corresponde planilla inicial.",need:"Marque «Declaro y acepto la veracidad…» y presione «Enviar».",
+h(){const f=getF();return`<h2>Formulario ROE, declaración jurada</h2><table><tr><td>Razón social</td><td>Abeja Andina S.R.L.</td></tr><tr><td>NIT</td><td>1023456028</td></tr><tr><td>Matrícula de comercio</td><td>00123456</td></tr><tr><td>Nombre comercial</td><td>${esc(f.nc)}</td></tr><tr><td>Inscripción en Impuestos</td><td>${esc(f.fi)}</td></tr><tr><td>N.º patronal Caja de Salud</td><td>${esc(f.pat)}</td></tr><tr><td>Representante legal</td><td>${esc(f.rep)}</td></tr><tr><td>Teléfono / correo adicional</td><td>${esc(f.tel)} / ${esc(f.mail)}</td></tr><tr><td>Trabajadores</td><td>No cuenta con trabajadores</td></tr></table><div class="end">Al no tener dependientes, <b>no corresponde planilla inicial</b>. La primera planilla se presentará cuando contrate personal.</div><label class="chk req"><input type="checkbox" id="dj" ${st.dj?'checked':''}><span>Declaro y acepto la veracidad de este formulario.</span></label><button class="btn g" id="go" ${st.dj?'':'disabled'}>Enviar</button><p class="msg" id="m">${ok[7]?'Formulario enviado.':''}</p>`},
+b(){on('#dj',e=>{st.dj=e.target.checked;$('#go').disabled=!st.dj},'change');on('#go',()=>{$('#m').textContent='Formulario enviado.';set(true)})}},
+{t:"Certificado ROE",tag:"Paso 5 de 5",auto:1,say:"El certificado sale al instante y es gratuito. Queda pendiente la firma digital del Ministerio.",need:"",
+h:()=>`<h2>Trámite concluido</h2><div class="cert"><div class="wm">SIMULACIÓN, sin validez legal</div><p><b>Certificado de Registro Obligatorio de Empleadores</b></p><p>Abeja Andina S.R.L.<br>NIT 1023456028 · Matrícula 00123456</p><p>Estado: <span class="pill">Inscrita, sin dependientes</span></p><p>Firma digital: pendiente. Al firmarse, llegará un aviso al correo registrado.</p></div>`,b(){}},
+{t:"Mi cuenta y cierre",tag:"",auto:1,say:"Cerramos con la contraseña y con las obligaciones futuras de la empresa.",need:"",
+h:()=>`<h2>Cambie su contraseña</h2><p>Recomendación: elija una que recuerde con facilidad.</p><label>Nueva contraseña</label><input type="password" id="p1" maxlength="40" autocomplete="off"><label>Repita la contraseña</label><input type="password" id="p2" maxlength="40" autocomplete="off"><ul class="rules" id="rl"></ul><button class="btn g" id="go" disabled>Cambiar contraseña</button><p class="msg" id="m"></p><div class="end"><b>Qué sigue para Abeja Andina</b><br>Si contrata personal, pasa a ser empresa activa y presenta planillas mensuales. Si deja de tener empleados, presenta una última planilla en cero.</div>`,
+b(){const R=[['Entre 8 y 30 caracteres',p=>p.length>=8&&p.length<=30],['Una letra mayúscula',p=>/[A-Z]/.test(p)],['Un número',p=>/\d/.test(p)],['Un carácter especial (# ? ! @ $ % & * -)',p=>/[#?!@$%&*\-]/.test(p)]];const c=()=>{const p=$('#p1').value;$('#rl').innerHTML=R.map(r=>`<li class="${r[1](p)?'y':'n'}">${r[1](p)?'✓':'✗'} ${r[0]}</li>`).join('');const v=R.every(r=>r[1](p))&&p===$('#p2').value;$('#go').disabled=!v};['#p1','#p2'].forEach(s=>on(s,c,'input'));c();on('#go',()=>{$('#m').textContent='Contraseña actualizada (práctica).'})}}
+];
+function lst(){return`<p>Se encontró esta matrícula asociada a su NIT. Seleccione una para su inscripción:</p><button class="opt ${ok[5]?'sel':''}" id="pick"><b>Abeja Andina S.R.L.</b><small>Matrícula: 00123456</small></button>`}
+function nav(){const l=i==9,n=$('#next');$('#prev').disabled=i==0;n.textContent=l?'Reiniciar práctica':'Siguiente';n.disabled=!l&&!ok[i];$('#need').textContent=(!l&&!ok[i])?'Para continuar: '+S[i].need:''}
+function go(k){i=k;const s=S[i];if(s.auto)ok[i]=true;$('#scr').innerHTML=s.h();s.b();$('#cnt').textContent=`Pantalla ${i+1} de 10`;$('#ttl').textContent=s.t;$('#tag').textContent=s.tag;$('#pb').style.width=(i+1)*10+'%';$('#pb').parentNode.setAttribute('aria-valuenow',i+1);$('#say').textContent=s.say;nav();scrollTo({top:0})}
+on('#next',()=>{if(i==9){ok.fill(false);st={};go(0)}else go(i+1)});on('#prev',()=>go(i-1));
+on('#sayBtn',()=>{const p=$('#say').parentNode,h=p.style.display!='none';p.style.display=h?'none':'';$('#sayBtn').textContent=h?'Mostrar «Qué decir»':'Ocultar';$('#sayBox').style.justifyContent=h?'center':''});
+const root=$d.documentElement,dm=matchMedia('(prefers-color-scheme: dark)');
+const theme=t=>{root.dataset.theme=t;$('#theme').textContent=t=='dark'?'Modo claro':'Modo oscuro'};
+theme(dm.matches?'dark':'light');
+on('#theme',()=>theme(root.dataset.theme=='dark'?'light':'dark'));
+go(0);
+</script>
+</body>
+</html>
